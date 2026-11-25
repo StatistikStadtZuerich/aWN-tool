@@ -1,5 +1,5 @@
 library(testthat)
-library(awntool)
+library(awn)
 
-test_check("awntool")
+test_check("awn")
 # shinytest2::test_app()

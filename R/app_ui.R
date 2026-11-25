@@ -57,7 +57,7 @@ golem_add_external_resources <- function() {
   tags$head(
     bundle_resources(
       path = app_sys("app/www"),
-      app_title = "awntool"
+      app_title = "awn"
     ),
     # ShinyJS for conditional UI
     useShinyjs(debug = TRUE),
