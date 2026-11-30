@@ -1,4 +1,4 @@
-Package: awntool
+Package: awn
 Title: Shiny App for querying official apartment numbers in the city of Zurich
 Version: 1.0.0
 Authors@R: 
@@ -12,7 +12,7 @@ Authors@R:
         person("Statistik Stadt Zürich",
                role = "fnd")
     )
-Description: Shiny App aWN-Tool that shows official aparment numbers for all the addresses in the city of Zurich.
+Description: Shiny App that shows official apartment numbers ("amtliche Wohnungsnummer", awn) for all the addresses in the city of Zurich.
 License: MIT + file LICENSE
 Imports: 
     bslib,
