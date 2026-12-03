@@ -12,3 +12,4 @@ $run_dev.*
 _\.new\.png$
 \.gitlab-ci.yml
 ^LICENSE\.md$
+^Dockerfile$

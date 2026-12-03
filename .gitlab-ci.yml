@@ -1,12 +1,12 @@
 include:
-  # use template for all stages 
-  - project: "OE-7035/ssz-da/templates/pipeline-templates"
-    ref: v1.1.14
-    file: "stages.yml"
   # use template for gitlab pipeline to deploy to shinyapps.io
   - project: "OE-7035/ssz-da/templates/pipeline-templates"
     ref: v1.1.14
     file: "deploy-to-shinyapps.yml"
+ # use template for deployment to cmp
+  - project: "OE-7035/ssz-da/templates/pipeline-templates"
+    ref: v1.1.14
+    file: "deploy-shiny-to-cmp.yml"
   # use template for gitlab pipeline to push main to github 
   - project: "OE-7035/ssz-da/templates/pipeline-templates"
     ref: v1.1.14
@@ -15,7 +15,22 @@ include:
   - project: "OE-7035/ssz-da/templates/pipeline-templates"
     ref: v1.1.14
     file: "r-check-and-build-packages.yml"
+  # use template for all stages 
+  - project: "OE-7035/ssz-da/templates/pipeline-templates"
+    ref: v1.1.14
+    file: "stages.yml"
+    
+variables:
+  CONTAINER_REGISTRY: $CI_REGISTRY
+  CONTAINER_REGISTRY_USERNAME: $CI_REGISTRY_USER
+  CONTAINER_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
+  CONTAINER_REPOSITORY: $SWID
+  CONTAINER_IMAGE_NAME: $CI_PROJECT_NAME # used for container image name
+  COMPONENT_NAME: $CI_PROJECT_NAME # used for component name (alias name) in umbrella chart
 
+determine-build-version-shiny:
+  extends: .determine-build-version-shiny
+  
 # run tests with nice report (view output in GitLab Pipeline > Tests)
 r-testthat-test:
   extends: .r-testthat-test
@@ -27,6 +42,21 @@ r-devtools-check:
     - Rscript -e "renv::status()"
     - Rscript -e "devtools::check(args = '--no-tests', error_on = 'error')"
 
+# New deployment jobs
+r-devtools-build:
+  extends: .r-devtools-build
+
+image-build-shiny:
+  extends: .image-build-shiny
+
+update-image-tag-dev:
+  extends: .update-image-tag-dev
+
+update-image-tag-prod:
+  extends: .update-image-tag-prod
+  
+  
+# keep old deployment jobs for now
 shiny-deploy-int:
   extends:
     - .shiny-deploy-int
